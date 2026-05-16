@@ -1,0 +1,163 @@
+<section th:fragment="hero(isHome, cover, title)">
+  <!-- Ethereum-style Hero Section for Homepage -->
+  <div th:if="${isHome}" class="relative overflow-hidden bg-gradient-to-br from-gray-50 via-blue-50 to-indigo-50 dark:from-gray-900 dark:via-gray-800 dark:to-slate-900">
+    <!-- Decorative background elements -->
+    <div class="absolute inset-0 overflow-hidden">
+      <!-- Gradient Orbs -->
+      <div class="absolute -top-40 -left-40 w-96 h-96 bg-purple-300/30 rounded-full blur-3xl"></div>
+      <div class="absolute top-20 right-0 w-80 h-80 bg-blue-300/30 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 left-1/3 w-72 h-72 bg-cyan-300/30 rounded-full blur-3xl"></div>
+      
+      <!-- Grid pattern -->
+      <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(rgba(99, 102, 241, 0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(99, 102, 241, 0.2) 1px, transparent 1px); background-size: 40px 40px;"></div>
+    </div>
+    
+    <div class="relative mx-auto max-w-7xl px-4 py-20 lg:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- Left side - Text content -->
+        <div class="space-y-8">
+          <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm rounded-full border border-gray-200 dark:border-gray-700 shadow-sm">
+            <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+            <span class="text-sm text-gray-600 dark:text-gray-300">由 Halo 驱动 · 长安链主题</span>
+          </div>
+          
+          <div class="space-y-4">
+            <h1 class="text-5xl lg:text-7xl font-bold bg-gradient-to-r from-gray-900 via-indigo-700 to-purple-600 dark:from-white dark:via-blue-300 dark:to-purple-300 bg-clip-text text-transparent leading-tight">
+              <span th:text="${site.title} ?: 'ChainMaker'"></span>
+            </h1>
+            <p class="text-xl lg:text-2xl text-gray-600 dark:text-gray-300 leading-relaxed">
+              <span th:text="${site.subtitle} ?: '构建未来的区块链基础设施'"></span>
+            </p>
+          </div>
+          
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap gap-4">
+            <a th:href="@{/archives}" class="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold rounded-xl shadow-lg shadow-indigo-500/30 transition-all duration-300 hover:-translate-y-1">
+              开始探索
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+              </svg>
+            </a>
+            <a th:href="@{/chainmaker}" class="inline-flex items-center gap-2 px-8 py-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white font-semibold rounded-xl border-2 border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300">
+              区块链浏览器
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+              </svg>
+            </a>
+          </div>
+          
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-6 pt-4">
+            <div class="text-center p-4 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-xl">
+              <div class="text-3xl font-bold text-indigo-600 dark:text-indigo-400" th:text="${posts.total} ?: 0">0</div>
+              <div class="text-sm text-gray-600 dark:text-gray-400">文章数</div>
+            </div>
+            <div class="text-center p-4 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-xl">
+              <div class="text-3xl font-bold text-purple-600 dark:text-purple-400" th:text="${categories.total} ?: 0">0</div>
+              <div class="text-sm text-gray-600 dark:text-gray-400">分类</div>
+            </div>
+            <div class="text-center p-4 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-xl">
+              <div class="text-3xl font-bold text-cyan-600 dark:text-cyan-400" th:text="${tags.total} ?: 0">0</div>
+              <div class="text-sm text-gray-600 dark:text-gray-400">标签</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right side - Visual -->
+        <div class="relative">
+          <!-- Main visualization card -->
+          <div class="relative bg-white dark:bg-gray-800/90 backdrop-blur-xl rounded-3xl p-8 shadow-2xl border border-gray-200/50 dark:border-gray-700/50">
+            <!-- Chain visualization -->
+            <div class="space-y-4">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg">
+                  <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-lg font-semibold text-gray-900 dark:text-white">最新区块</h3>
+                  <p class="text-sm text-gray-500 dark:text-gray-400">高度: <span class="font-mono">#128,456</span></p>
+                </div>
+              </div>
+              
+              <!-- Blocks chain -->
+              <div class="flex items-center gap-2 overflow-x-auto py-4">
+                <div th:each="i : ${#numbers.sequence(1, 5)}" class="flex-shrink-0">
+                  <div class="w-16 h-16 bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-600 rounded-xl border-2 border-indigo-200 dark:border-indigo-500 flex items-center justify-center shadow-sm hover:shadow-md transition-all cursor-pointer">
+                    <div class="text-center">
+                      <div class="text-xs font-mono text-gray-600 dark:text-gray-300" th:text="'#' + (128450 + ${i})"></div>
+                      <div class="text-xs text-gray-400 dark:text-gray-500">2s</div>
+                    </div>
+                  </div>
+                  <div th:if="${i < 5}" class="flex items-center justify-center">
+                    <svg class="w-4 h-4 text-gray-300 dark:text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Stats row -->
+              <div class="grid grid-cols-2 gap-4 pt-4 border-t border-gray-100 dark:border-gray-700">
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/30 dark:to-indigo-900/30 rounded-xl p-4">
+                  <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">TPS</div>
+                  <div class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">1,250</div>
+                </div>
+                <div class="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/30 dark:to-emerald-900/30 rounded-xl p-4">
+                  <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">确认数</div>
+                  <div class="text-2xl font-bold text-emerald-600 dark:text-emerald-400">100%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Floating cards -->
+          <div class="absolute -top-6 -right-6 bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-xl border border-gray-100 dark:border-gray-700 animate-bounce" style="animation-duration: 3s;">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <span class="text-sm font-medium text-gray-900 dark:text-white">网络正常</span>
+            </div>
+          </div>
+          
+          <div class="absolute -bottom-6 -left-6 bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-xl border border-gray-100 dark:border-gray-700 animate-pulse" style="animation-duration: 2s;">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 bg-purple-500 rounded-lg flex items-center justify-center">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+              </div>
+              <span class="text-sm font-medium text-gray-900 dark:text-white">新交易</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Wave divider -->
+    <div class="absolute bottom-0 left-0 right-0">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" class="w-full h-auto">
+        <path fill="currentColor" fill-opacity="1" d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,64C960,75,1056,85,1152,80C1248,75,1344,53,1392,42.7L1440,32L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z" class="text-white dark:text-gray-900"></path>
+      </svg>
+    </div>
+  </div>
+  
+  <!-- Original Hero for inner pages -->
+  <th:block th:if="${not isHome and ${theme.config.layout.content_header} and ${not #strings.isEmpty(cover)}}">
+    <div class="relative">
+      <div
+        class="before:z-1 relative h-96 bg-cover bg-center bg-no-repeat before:absolute before:inset-0 before:bg-black/40"
+        th:style="|background-image: url('${cover}')|"
+      ></div>
+      <header
+        class="pattern-header-text absolute top-1/2 mx-auto flex w-full flex-col items-center justify-center gap-3"
+      >
+        <h1 class="text-5xl text-white" th:text="${title}"></h1>
+      </header>
+    </div>
+  </th:block>
+</section>

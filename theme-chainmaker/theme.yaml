@@ -1,0 +1,21 @@
+apiVersion: theme.halo.run/v1alpha1
+kind: Theme
+metadata:
+  name: theme-chainmaker
+spec:
+  displayName: ChainMaker
+  author:
+    name: Halo Developer
+    website: https://www.halo.run
+  description: 长安链主题 - 基于 Halo 默认主题改造，包含以太坊风格首页和长安链浏览器
+  logo: https://www.halo.run/logo
+  homepage: https://www.halo.run
+  repo: https://github.com/halo-dev/theme-chainmaker
+  issues: https://github.com/halo-dev/theme-chainmaker/issues
+  settingName: "theme-chainmaker-setting"
+  configMapName: "theme-chainmaker-configMap"
+  version: 1.0.0
+  requires: ">=2.22.0"
+  license:
+    - name: "GPL-3.0"
+      url: "https://github.com/halo-dev/theme-earth/blob/main/LICENSE"
